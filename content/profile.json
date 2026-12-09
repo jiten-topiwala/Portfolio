@@ -68,17 +68,17 @@
     {
       "label": "Projects Built",
       "value": 15,
-      "suffix": "+"
+      "suffix": ""
+    },
+    {
+      "label": "Client Work",
+      "value": "US & Europe",
+      "suffix": ""
     },
     {
       "label": "Publications",
       "value": 2,
       "suffix": ""
-    },
-    {
-      "label": "Awards Won",
-      "value": 8,
-      "suffix": "+"
     }
   ],
   "seo_headline": "Robotics, Automation and AI Engineer (KENEVOR)"

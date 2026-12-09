@@ -2,7 +2,7 @@
 
 To add a reliable, serverless contact form to your portfolio website, you can use **FormSubmit.co**. It works with just HTML and JavaScript—no backend code required.
 
-Here is the exact setup we used for Hex Robotics.
+Here is a setup that works.
 
 ## 1. The HTML Structure
 Add this form to your HTML.

@@ -28,7 +28,7 @@
   "projects": [
     {
       "id": "manpackable",
-      "order": 1,
+      "order": 6,
       "featured": true,
       "title": "Manpackable Transformable Surveillance Robot",
       "subtitle": "Wheel-Track Transformable Surveillance Robot — single-actuator Modified Watt II six-bar linkage",
@@ -114,7 +114,7 @@
       "badge": "Client Project",
       "category": "consulting",
       "id": "plc-hmi-simulator",
-      "order": 2,
+      "order": 1,
       "featured": true,
       "title": "PLC Training Simulator — Industrial Water Treatment",
       "subtitle": "Modbus TCP simulator behind a live operator HMI · US automation client",
@@ -269,7 +269,7 @@
           "type": "image",
           "src": "Images/conversational-humanoid-r1.webp",
           "thumb": "Images/conversational-humanoid-r1.webp",
-          "alt": "Unitree R1 humanoid in character costume on the field at Daikin Park, Houston"
+          "alt": "Unitree R1 humanoid in character costume at a live event in the United States"
         }
       ],
       "award_ids": [],
@@ -282,7 +282,7 @@
       "badge": "Client Project",
       "category": "consulting",
       "id": "conversational-humanoid-r1",
-      "order": 5,
+      "order": 2,
       "featured": true,
       "title": "Conversational Humanoid for Live Events — Unitree R1",
       "subtitle": "Cloned voice, camera awareness and gesture dispatch on a 26-DOF robot · US client",
@@ -334,7 +334,7 @@
       "badge": "Client Project",
       "category": "consulting",
       "id": "unitree-go2-locomotion",
-      "order": 6,
+      "order": 5,
       "featured": true,
       "title": "Quadruped Locomotion Control — Unitree Go2",
       "subtitle": "Gait control for a Unitree Go2 in MuJoCo · client delivery",
@@ -366,7 +366,7 @@
     {
       "id": "liftterra",
       "order": 7,
-      "featured": true,
+      "featured": false,
       "title": "LiftTerra",
       "subtitle": "Revolutionising Construction & Maintenance",
       "category": "robotics",
@@ -432,7 +432,7 @@
     },
     {
       "id": "robocon-2024",
-      "order": 8,
+      "order": 7,
       "featured": true,
       "title": "Robocon 2024 — Harvest Day",
       "subtitle": "Two collaborative robots for ball shooting and seedling placement",
@@ -501,7 +501,7 @@
     },
     {
       "id": "robocon-2023",
-      "order": 9,
+      "order": 8,
       "featured": true,
       "title": "Robocon 2023 — Ring Toss",
       "subtitle": "Two robots for ring shooting on poles using dual-roller mechanism",
@@ -559,7 +559,7 @@
     },
     {
       "id": "eyrc-hologlyph",
-      "order": 10,
+      "order": 9,
       "featured": true,
       "title": "e-Yantra Robotics — Hologlyph Bots",
       "subtitle": "Custom omni-wheel robots with overhead-camera vision feedback",
@@ -619,7 +619,7 @@
     },
     {
       "id": "pipe-inspection",
-      "order": 11,
+      "order": 10,
       "featured": true,
       "title": "Pipe Inspection Robot (400–900 mm)",
       "subtitle": "Variable-diameter inspection robot — IIT Roorkee research",
@@ -671,7 +671,7 @@
     },
     {
       "id": "micro-pipe",
-      "order": 12,
+      "order": 11,
       "featured": true,
       "title": "Miniature Pipe Inspection Robot (35–95 mm)",
       "subtitle": "Gear-based transformable miniature inspector — ATtiny85 control",
@@ -723,7 +723,7 @@
     },
     {
       "id": "agricultural-gantry",
-      "order": 13,
+      "order": 12,
       "featured": true,
       "title": "Agricultural Gantry System",
       "subtitle": "Rope-driven farm-coverage robot",
@@ -777,7 +777,7 @@
     },
     {
       "id": "drone-navigation",
-      "order": 14,
+      "order": 13,
       "featured": true,
       "title": "Advanced Drone Navigation & Landing — Parrot MiniDrone",
       "subtitle": "Multi-algorithm integration for autonomous landing",
@@ -833,7 +833,7 @@
     },
     {
       "id": "biped",
-      "order": 15,
+      "order": 14,
       "featured": true,
       "title": "Biped — Dynamic Walking Robot",
       "subtitle": "Stable bipedal walker with inverse kinematics + RL gait optimisation",
@@ -1017,7 +1017,7 @@
       "order": 19,
       "featured": false,
       "title": "MuJoCo Quadruped & Humanoid Simulation",
-      "subtitle": "Freelance — client in Slovenia",
+      "subtitle": "Quadruped and humanoid locomotion in MuJoCo — client delivery",
       "category": "consulting",
       "tags": [
         "simulation",
@@ -1030,8 +1030,8 @@
         "start": null,
         "end": null
       },
-      "description": "Built a MuJoCo simulation for a quadruped and a humanoid robot for a Slovenian client.",
-      "long_description": "Side / consultancy project: built a MuJoCo simulation environment for a quadruped and a humanoid robot, delivered to a client based in Slovenia.",
+      "description": "Built a MuJoCo simulation for a quadruped and a humanoid robot for a European client.",
+      "long_description": "Side / consultancy project: built a MuJoCo simulation environment for a quadruped and a humanoid robot, delivered remotely to a European client.",
       "features": [],
       "tech": [
         "MuJoCo",
