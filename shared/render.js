@@ -39,7 +39,7 @@ export function renderAll(data, opts = {}) {
 
   // ---- hero ----
   out['hero-badge'] = '<span class="dot"></span> Available for '
-    + ((p.availability?.for || ['Freelance', 'Consulting']).slice(0, 2).map(cap).join(' & '));
+    + ((p.availability?.for || ['Freelance', 'Consulting']).slice(0, 2).map((x) => esc(cap(x))).join(' & '));
 
   const fv = (p.social || []).find((s) => s.platform === 'fiverr');
   out['hero-rating-slot'] = (fv && fv.rating)

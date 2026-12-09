@@ -27,6 +27,7 @@
 -->
 <html lang="en">
 <head>
+<script>document.documentElement.className+=' js'</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jiten Topiwala | Robotics, Automation &amp; AI | KENEVOR</title>
@@ -94,8 +95,8 @@
   .sec-head .kicker{display:inline-block;margin-bottom:12px}
   .sec-head h2{font-family:var(--fhead);font-weight:700;font-size:clamp(1.875rem,4vw,3rem);letter-spacing:-.02em;text-wrap:balance}
   .sec-head .subtitle{color:var(--soft);margin-top:10px;max-width:60ch;font-size:1rem}
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
+  .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
 
   .hero{min-height:calc(100dvh - 64px);display:flex;align-items:center;padding:48px 0}
   .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(36px,5vw,80px);align-items:center;width:100%}
@@ -103,7 +104,7 @@
   @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero-photo .portrait{max-width:300px;margin:0}}
   .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--fmono);font-size:0.75rem;color:var(--soft);background:var(--graphite);border:1px solid var(--line);padding:7px 14px;border-radius:999px}
   .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(30,158,106,.18)}
-  .badge+.badge{margin-left:10px}
+  .badge+.badge,.badge+#hero-rating-slot .badge{margin-left:10px}
   .badge--rating{text-decoration:none;transition:border-color .2s}
   .badge--rating:hover{border-color:rgba(255,90,31,.45)}
   .badge--rating .stars{color:var(--warn);letter-spacing:1px}
@@ -133,6 +134,7 @@
   .portrait .cap{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:linear-gradient(transparent,rgba(14,15,18,.92));font-family:var(--fmono);font-size:0.6875rem;color:var(--soft)} .portrait .cap .d{color:var(--orange)}
   .about-text p{color:var(--soft);margin-bottom:16px} .about-text p strong{color:var(--text)}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:24px}
+  .stats:empty{display:none}
   .stat{background:var(--panel-2);padding:20px 18px}
   .stat .v{font-family:var(--fhead);font-weight:700;font-size:1.875rem;letter-spacing:-.02em} .stat .v .s{color:var(--orange)}
   .stat .v.txt{font-size:1.0625rem;line-height:1.35;letter-spacing:0} .stat .v.txt .d{color:var(--orange);margin:0 3px}
@@ -546,7 +548,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     let n = 0; const step = Math.max(1, Math.ceil(t / 40));
     const tick = () => { n += step; if (n >= t) el.textContent = t; else { el.textContent = n; requestAnimationFrame(tick); } }; tick();
   }), { threshold: .6 });
-  document.querySelectorAll('.cnt').forEach(el => cio.observe(el));
+  document.querySelectorAll('.stat .cnt').forEach(el => cio.observe(el));
 }
 
 // scroll progress + back-to-top

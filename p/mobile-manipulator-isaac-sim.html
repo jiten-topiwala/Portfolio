@@ -26,7 +26,7 @@
   <h1>Mobile Manipulator Pick &amp; Place — NVIDIA Isaac Sim</h1>
   <p class="sub">MORPH-I tripod manipulator in NVIDIA Isaac Sim · obotx, Poland</p>
   <p class="impact">Closed-chain arm stock planners cannot model — solved with OMPL and a custom validity checker</p>
-  <p class="meta">Robotics Engineer  ·  Consulting  ·  Aug 2026 – Sep 2026</p>
+  <p class="meta">Robotics Engineer  ·  Consulting</p>
   <figure><img src="../Images/obotx-isaac-sim.webp?v=7478693e" alt="MORPH-I mobile manipulator placing an item on a shelf in NVIDIA Isaac Sim" loading="lazy"></figure>
   <h2>Overview</h2>
   <p>Second build for the same mobile manipulator, this time in NVIDIA Isaac Sim on OpenUSD. The MORPH-I arm is a closed kinematic chain, which stock planners such as MoveIt, Lula and cuMotion cannot model — so planning runs on OMPL with a custom state-validity checker written against the robot's real structure. The grasp is friction-only: the object is held by contact rather than being attached to the gripper in software, so the simulation reflects whether the grasp would actually hold. Plans are re-validated against measured state at checkpoints during execution rather than trusted once at planning time. Delivered and accepted September 2026.</p>

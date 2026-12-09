@@ -21,9 +21,17 @@ const FILES = ['profile', 'projects', 'experience', 'skills', 'publications',
   'leadership', 'memberships'];
 
 (async () => {
+  // a malformed file must stop the build: it used to be caught here and published as an empty section
+  const REQUIRED = ['profile', 'projects', 'experience', 'skills', 'publications', 'awards', 'services', 'contact', 'site'];
   const data = {};
   for (const name of FILES) {
-    try { data[name] = read(name + '.json'); } catch { /* optional file */ }
+    try {
+      data[name] = read(name + '.json');
+    } catch (err) {
+      if (err.code === 'ENOENT' && !REQUIRED.includes(name)) continue;   // genuinely optional file
+      console.error(`ERROR: content/${name}.json — ${err.message}`);
+      process.exit(1);
+    }
   }
 
   // same content hashes the rest of the build uses, so a changed image busts its cache

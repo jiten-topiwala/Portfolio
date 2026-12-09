@@ -26,7 +26,7 @@
   <h1>PLC Training Simulator — Industrial Water Treatment</h1>
   <p class="sub">Modbus TCP simulator behind a live operator HMI · US automation client</p>
   <p class="impact">Operators train startup, fault injection and recovery with no plant hardware</p>
-  <p class="meta">Robotics Engineer  ·  Consulting  ·  Jul 2026 – Oct 2026</p>
+  <p class="meta">Robotics Engineer  ·  Consulting</p>
   <figure><img src="../Images/plc-hmi-simulator.webp?v=fea6900b" alt="Illustration: a training simulator driving an operator HMI panel on a plant test bench" loading="lazy"></figure>
   <h2>Overview</h2>
   <p>Built a Windows-based Modbus TCP simulator that stands in for the PLC behind a water-treatment client's existing operator HMI, so staff can be trained without tying up real plant equipment. The simulator runs a sequence-of-operations state machine with a packed alarm catalogue, and serves all four Modbus register spaces from one shared cache. Every address the HMI binds is either published or has a recorded reason not to be, enforced by an automated coverage test against the client's own tag database. Instructor controls let any home-screen process value be held, and the held value is folded into ground truth before the physics reads it, so the simulated plant genuinely responds to it. A live parameter view exposes the controller's data table in the operators' own order, with the settable rows editable in place. The build runs an automated wire-level acceptance pass against the executable it just produced, so a broken build cannot ship.</p>
