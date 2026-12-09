@@ -32,7 +32,7 @@ export function skillsPanel(c, i) {
 export function renderAll(data, opts = {}) {
   const base = opts.base || './';
   const av = opts.av || {};
-  const asset = (s) => { if (!s) return ''; const k = String(s).replace(/^\.?\//, ''); return base + k + (av[k] ? '?v=' + av[k] : ''); };
+  const asset = (s) => { if (!s) return ''; const k = String(s).replace(/^\.?\//, ''); return esc(base + k + (av[k] ? '?v=' + av[k] : '')); };
 
   const p = data.profile || {};
   const out = {};
@@ -140,7 +140,7 @@ export function renderAll(data, opts = {}) {
     const hidden = (f.hidden_fields || []).map((h) => `<input type="hidden" name="${esc(h.name)}" value="${esc(h.value)}">`).join('');
     const fields = (f.fields || []).map((fl) => {
       const inp = fl.type === 'textarea'
-        ? `<textarea id="${esc(fl.name)}" name="${esc(fl.name)}" rows="${fl.rows || 5}"${fl.required ? ' required' : ''}></textarea>`
+        ? `<textarea id="${esc(fl.name)}" name="${esc(fl.name)}" rows="${esc(fl.rows || 5)}"${fl.required ? ' required' : ''}></textarea>`
         : `<input type="${esc(fl.type || 'text')}" id="${esc(fl.name)}" name="${esc(fl.name)}"${fl.required ? ' required' : ''}${fl.autocomplete ? ` autocomplete="${esc(fl.autocomplete)}"` : ''}>`;
       return `<div class="fg"><label for="${esc(fl.name)}">${esc(fl.label)}</label>${inp}</div>`;
     }).join('');

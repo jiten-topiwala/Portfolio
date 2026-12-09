@@ -68,7 +68,7 @@ const FILES = ['profile', 'projects', 'experience', 'skills', 'publications',
     console.error('ERROR: index.html is missing its <!--DATA:START--> / <!--DATA:END--> markers.');
     process.exit(1);
   }
-  html = html.replace(islandRe, `<!--DATA:START-->${island}<!--DATA:END-->`);
+  html = html.replace(islandRe, () => `<!--DATA:START-->${island}<!--DATA:END-->`);
 
   fs.writeFileSync(indexPath, html);
   console.log(`home baked: ${filled} regions, data island ${(island.length / 1024).toFixed(1)} KB`);

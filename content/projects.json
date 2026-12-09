@@ -844,20 +844,19 @@
         "reinforcement-learning"
       ],
       "badge": "Ongoing",
-      "impact": "Self-built walking platform · IK + embedded feedback · RL-tuned gait",
+      "impact": "15% weight reduction · improved stability, energy efficiency, and terrain adaptability",
       "dates": {
         "start": "2025-01",
         "end": null
       },
       "description": "Research / personal-project bipedal robot focused on stable dynamic walking. Lightweight mechanical structure, real-time control, inverse kinematics, embedded feedback, and gait optimisation via MATLAB simulations and reinforcement learning.",
-      "long_description": "Dynamic bipedal walking is the hardest common case in legged robotics: a biped is statically unstable for most of its gait cycle, so balance has to come from control rather than from geometry, and every gram above the hip raises the control effort needed to stay upright. This is a self-directed build taking that problem end to end — mechanism, electronics and control — rather than tuning a bought platform.\n\nThe structure was designed in SolidWorks and reworked across iterations to cut mass where it hurt the control loop most, cutting roughly 15% of its mass across those iterations. Joint motion is driven by an inverse-kinematics solver so gaits are specified as foot trajectories rather than per-joint angles, with a feedback loop closed on embedded hardware in C++ so the controller runs in real time on the robot itself instead of a tethered PC.\n\nGaits were developed in MATLAB simulation before they ever ran on hardware, with reinforcement learning used to search the gait parameter space rather than hand-tuning each one — the same sim-first method used on the client quadruped and humanoid work. Each mechanical and control revision was evaluated against the previous one for walking stability and energy use. The platform is an ongoing personal project and the proving ground for the legged-control techniques applied in paid work.",
+      "long_description": "Designed and prototyped a stable biped robot, integrating lightweight mechanical structures with real-time control systems for dynamic walking. Implemented inverse kinematics and feedback control on embedded systems, and explored gait optimisation using MATLAB simulations and reinforcement learning. Reduced weight by 15% and improved overall stability, energy efficiency, and terrain adaptability through iterative mechanical and control-system refinement.",
       "features": [
-        "Self-designed lightweight structure, about 15% lighter across design iterations",
-        "Inverse-kinematics solver: gaits specified as foot trajectories, not joint angles",
-        "Real-time feedback control closed on embedded hardware in C++, untethered",
-        "Gaits developed in MATLAB simulation before hardware, as in the client legged work",
-        "Reinforcement learning used to search gait parameters instead of hand-tuning",
-        "Evaluated revision against revision for walking stability and energy use"
+        "Lightweight mechanical structure (~15% weight reduction through iteration)",
+        "Inverse kinematics + feedback control on embedded hardware",
+        "Gait optimisation via MATLAB simulations and reinforcement learning",
+        "Improved stability, energy efficiency, and terrain adaptability",
+        "Real-time control loop"
       ],
       "tech": [
         "SolidWorks",

@@ -132,7 +132,7 @@ const page = (pr) => {
 ${img ? `<meta property="og:image" content="${abs(ver(img.src))}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="project.css">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head><body>
 <header><div class="wrap">
   <a href="../index.html" style="text-decoration:none"><div class="nm">${esc(profile.name)}</div><div class="mk">${esc(site.brand.descriptor).replace(/ · /g, ' <span class="d">·</span> ')}</div></a>

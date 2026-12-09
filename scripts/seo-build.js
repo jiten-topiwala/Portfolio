@@ -133,7 +133,7 @@ const head = [
   `<meta name="twitter:description" content="${esc(desc)}">`,
   `<meta name="twitter:image" content="${abs(ver(OG_IMAGE))}">`,
   `<script>window.__av=${JSON.stringify(assetV)}</script>`,
-  `<script type="application/ld+json">${JSON.stringify(ld)}</script>`
+  `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`
 ].join('\n');
 
 
@@ -146,7 +146,7 @@ if (!html.includes('<!--SEO:HEAD:START-->')) {
   console.error('ERROR: index.html is missing its <!--SEO:HEAD:START--> marker. Restore it before building.');
   process.exit(1);
 }
-html = html.replace(/<!--SEO:HEAD:START-->[\s\S]*?<!--SEO:HEAD:END-->/, `<!--SEO:HEAD:START-->\n${head}\n<!--SEO:HEAD:END-->`);
+html = html.replace(/<!--SEO:HEAD:START-->[\s\S]*?<!--SEO:HEAD:END-->/, () => `<!--SEO:HEAD:START-->\n${head}\n<!--SEO:HEAD:END-->`);
 // title is content, not markup — it comes from content/site.json
 html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(site.meta.title)}</title>`);
 fs.writeFileSync(indexPath, html);
