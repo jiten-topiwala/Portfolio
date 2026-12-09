@@ -39,7 +39,7 @@
         "award-winning"
       ],
       "badge": "Award Winning",
-      "impact": "Single-actuator wheel↔track transformation · patent in process · multi-award winner",
+      "impact": "Single-actuator wheel↔track transformation · patent pending · multi-award winner",
       "dates": {
         "start": "2023-08",
         "end": "2024-05"
@@ -689,11 +689,14 @@
         "end": "2024-07"
       },
       "description": "Miniature variant of the pipe-inspection robot for 35–95 mm pipes using a gear-based transformation mechanism, with a custom ATtiny85-based feedback controller and PCB schematic designed in EasyEDA, forwarded for validation and manufacturing.",
-      "long_description": "Conceptual design of a miniature pipe-inspection robot for 35–95 mm diameter pipes using a gear-based transformation mechanism. Did analysis and simulation, then designed a feedback controller for the miniature unit under tight component-size constraints. Studied multiple control methods, designed the conceptual layout and PCB schematic in EasyEDA using an ATtiny85 microcontroller, and forwarded it for validation and manufacturing — focusing on compactness and control precision.",
+      "long_description": "Pipes narrower than about 100 mm are effectively uninspectable: a person cannot enter them and a full-size inspection robot physically will not fit, so the 400–900 mm scissor-mechanism design developed alongside this one could not simply be scaled down. This miniature unit covers 35–95 mm lines using a gear-based transformation mechanism instead — the scissor geometry does not close inside that envelope, so the mechanism was selected against the size constraint rather than reused for convenience. The same constraint drove the electronics: with almost no room for a controller, the feedback controller was built around an ATtiny85 and laid out as a conceptual PCB schematic in EasyEDA, with several actuator-drive strategies — sign-magnitude PWM, locked anti-phase PWM, and direct MOSFET or relay switching — evaluated and matched to the actuator rather than defaulting to one driver. The design was validated through analysis and simulation before any build, and the controller and schematic were handed to the lab for validation and manufacture. Work carried out at the Robotics & Controls Laboratory, IIT Roorkee, under Prof. Pushparaj Pathak.",
       "features": [
-        "Gear-based transformation for 35–95 mm pipe diameters",
-        "Feedback controller designed under tight size constraints",
-        "PCB schematic in EasyEDA with ATtiny85 microcontroller"
+        "Gear-based transformation covering 35–95 mm pipe diameters, where a scissor mechanism will not fit",
+        "ATtiny85 feedback controller designed to a severe component-size budget",
+        "Conceptual PCB schematic in EasyEDA, forwarded for validation and manufacture",
+        "Actuator drive compared across sign-magnitude PWM, locked anti-phase PWM and MOSFET/relay switching",
+        "Validated by analysis and simulation ahead of build",
+        "Research work at the Robotics & Controls Lab, IIT Roorkee"
       ],
       "tech": [
         "Mechanism Design",
@@ -791,11 +794,13 @@
         "end": "2024-12"
       },
       "description": "Multi-algorithm-integrated navigation and precision-landing approach for the Parrot MiniDrone platform. Published in IEEE Xplore and presented at the 2024 IEEE Pune Section International Conference (PuneCon).",
-      "long_description": "Developed an advanced drone navigation and landing pipeline integrating multiple algorithms for the Parrot MiniDrone platform. Work was published and presented at the 2024 IEEE Pune Section International Conference (PuneCon), Pune, India, December 2024. DOI: 10.1109/PuneCon63413.2024.10895147.",
+      "long_description": "Autonomous drone landing is fragile: a single navigation or vision algorithm rarely holds across changing light, altitude and approach angles, so a controller tuned for one condition misses the pad in another. Rather than tuning one method harder, this work integrates several navigation and landing algorithms on the Parrot MiniDrone platform and combines their estimates, so the approach degrades gracefully when any one of them loses the target instead of failing outright. The pipeline was modelled and flown in MATLAB and Simulink, with computer vision handling pad detection and pose estimation during descent, and precision-landing runs used to compare the integrated approach against the individual algorithms it combines. The method was written up for peer review and presented at the 2024 IEEE Pune Section International Conference (PuneCon), Pune, December 2024 — DOI: 10.1109/PuneCon63413.2024.10895147 — making it citable, peer-reviewed evidence that the approach is novel rather than merely functional.",
       "features": [
-        "Multi-algorithm integration for navigation",
-        "Precision autonomous landing",
-        "Validated on Parrot MiniDrone platform"
+        "Multiple navigation and landing algorithms integrated, so losing one estimate does not lose the landing",
+        "Vision-based pad detection and pose estimation through the descent",
+        "Modelled and flown in MATLAB / Simulink before hardware trials",
+        "Precision-landing runs compared against the individual algorithms",
+        "Peer-reviewed and presented at IEEE PuneCon 2024 (DOI: 10.1109/PuneCon63413.2024.10895147)"
       ],
       "tech": [
         "MATLAB",

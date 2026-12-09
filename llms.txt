@@ -1,7 +1,7 @@
 # Jiten Topiwala
 > Robotics Engineer & Innovator — Robotics engineer who takes systems from idea to deployed hardware — mechanical, embedded and software. Delivering for clients across the US and Europe.
 
-I'm a Robotics Engineer with a Mechanical Engineering degree, blending mechanical design, robotics software (ROS2, Nav2, perception), and embedded firmware. I've taken autonomous ground robots from concept to field deployment — including founding-engineer work in agricultural robotics — alongside award-winning competition robots, industrial inspection systems, and surveillance robots (with a patent in process), plus published research in IEEE and IJIRT. I enjoy turning research into real-world, deployable systems, and I'm available for freelance and consulting work.
+I'm a Robotics Engineer with a Mechanical Engineering degree, blending mechanical design, robotics software (ROS2, Nav2, perception), and embedded firmware. I've taken autonomous ground robots from concept to field deployment — including founding-engineer work in agricultural robotics — alongside award-winning competition robots, industrial inspection systems, and surveillance robots (patent pending), plus published research in IEEE and IJIRT. I enjoy turning research into real-world, deployable systems, and I'm available for freelance and consulting work.
 
 ## Skills
 - **Robotics & Autonomy:** ROS, ROS2 (Humble / Jazzy), Nav2, NVIDIA Isaac ROS, FAST-LIO2, VSLAM, SLAM, Motion Planning, Path Planning, Sensor Fusion, Kinematics & Dynamics, Inverse Kinematics, PID Control, Reinforcement Learning, micro-ROS, MoveIt, OMPL, Unitree SDK2, CycloneDDS, Legged Locomotion

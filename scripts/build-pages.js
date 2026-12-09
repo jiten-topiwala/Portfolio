@@ -53,7 +53,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 nav{display:flex;align-items:center;gap:20px}
 nav a{font-size:.84rem;color:var(--soft);text-decoration:none;transition:color .2s}
 nav a:hover{color:var(--text)}
-nav a.cta{font-family:var(--fhead);font-weight:600;font-size:.8rem;background:var(--orange);color:#fff;padding:8px 14px;border-radius:7px}
+nav a.cta{font-family:var(--fhead);font-weight:600;font-size:.8rem;background:var(--orange);color:var(--ink);padding:8px 14px;border-radius:7px}
 @media(max-width:780px){nav a:not(.cta){display:none}}
 .nm{font-family:var(--fhead);font-weight:700;font-size:1rem}
 .mk{font-family:var(--fmono);font-size:.6875rem;color:var(--muted)}.mk .d{color:var(--orange);font-weight:700}
@@ -74,6 +74,7 @@ ul{margin:0 0 14px 20px}li{color:var(--soft);margin-bottom:8px}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--fhead);font-weight:600;font-size:.9rem;padding:11px 18px;border-radius:9px;text-decoration:none}
 .btn.solid{background:var(--orange);color:var(--ink)}.btn.ghost{border:1.5px solid var(--line);color:var(--text)}
+ul.related{list-style:none;padding:0}ul.related li{margin:0 0 10px}ul.related a{color:var(--orange);text-decoration:none;font-weight:600}ul.related a:hover{text-decoration:underline}ul.related span{color:var(--soft)}
 footer{border-top:1px solid var(--line);margin-top:clamp(48px,8vw,80px);padding:26px 0 44px;font-family:var(--fmono);font-size:.72rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;max-width:1280px}
 footer .d{color:var(--orange)}
@@ -83,6 +84,9 @@ fs.writeFileSync(path.join(OUT, 'project.css'), CSS);
 
 const page = (pr) => {
   const url = `${SITE}p/${pr.id}.html`;
+  // same category first, then whatever else is nearest in order — never the page itself
+  const related = [...featured.filter((o) => o.id !== pr.id && o.category === pr.category),
+                   ...featured.filter((o) => o.id !== pr.id && o.category !== pr.category)].slice(0, 3);
   const img = (pr.media || [])[0];
   const desc = (pr.description || pr.subtitle || '').slice(0, 300);
   const ld = {
@@ -146,6 +150,7 @@ ${img ? `<meta property="og:image" content="${abs(ver(img.src))}">` : ''}
   ${feats ? `<h2>What it does</h2><ul>${feats}</ul>` : ''}
   ${tech ? `<h2>Tech</h2><div class="chips">${tech}</div>` : ''}
   <div class="links">${links}<a class="btn solid" href="../index.html#contact">Discuss a project →</a></div>
+  ${related.length ? `<h2>Related projects</h2><ul class="related">${related.map((r) => `<li><a href="${esc(r.id)}.html">${esc(r.title)}</a>${r.subtitle ? ` — <span>${esc(r.subtitle)}</span>` : ''}</li>`).join('')}</ul>` : ''}
 </main>
 <footer><div class="wrap">
   <span>${esc(site.brand.footer).replace(/ · /g, ' <span class="d">·</span> ')}</span>

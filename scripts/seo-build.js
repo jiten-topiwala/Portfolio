@@ -132,7 +132,7 @@ const head = [
   `<meta name="twitter:title" content="${esc(title)}">`,
   `<meta name="twitter:description" content="${esc(desc)}">`,
   `<meta name="twitter:image" content="${abs(ver(OG_IMAGE))}">`,
-  `<style>#seo-prerender{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>`,
+  `<style>#seo-prerender{max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif;line-height:1.6}#seo-prerender h1{font-size:1.6rem;margin:0 0 14px}#seo-prerender h2{font-size:1.1rem;margin:30px 0 8px}#seo-prerender li{margin:0 0 8px}#seo-prerender a{color:#FF5A1F}</style>`,
   `<script>window.__av=${JSON.stringify(assetV)}</script>`,
   `<script type="application/ld+json">${JSON.stringify(ld)}</script>`
 ].join('\n');
@@ -140,10 +140,10 @@ const head = [
 // ---------- <body> crawler block ----------
 const ul = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const body = `<section id="seo-prerender">
-<h1>${esc(profile.name)} — ${esc(profile.headline || role)}</h1>
+<h1>${esc(profile.name)} — ${esc(profile.seo_headline || profile.headline || role)}</h1>
 <p>${esc(profile.long_bio || desc)}</p>
 <h2>Skills</h2>${ul((skills.categories || []).map((c) => `<strong>${esc(c.label)}:</strong> ${esc((c.skills || []).join(', '))}`))}
-<h2>Featured Projects</h2>${ul(featured.map((p) => `<strong>${esc(p.title)}</strong>${p.subtitle ? ` — ${esc(p.subtitle)}` : ''}: ${esc(p.description || '')}${(p.tech || []).length ? ` [${esc((p.tech || []).join(', '))}]` : ''}`))}
+<h2>Featured Projects</h2>${ul(featured.map((p) => `<strong><a href="p/${esc(p.id)}.html">${esc(p.title)}</a></strong>${p.subtitle ? ` — ${esc(p.subtitle)}` : ''}: ${esc(p.description || '')}${(p.tech || []).length ? ` [${esc((p.tech || []).join(', '))}]` : ''}`))}
 <h2>Experience</h2>${ul(byOrder(exp.experience || []).map((x) => `<strong>${esc(x.role || '')}</strong> @ ${esc(x.company || '')}: ${esc(x.summary || '')}`))}
 <h2>Publications</h2>${ul((pubs.publications || []).map((pb) => `<strong>${esc(pb.title)}</strong> (${esc(pb.venue || '')}): ${esc(pb.abstract || '')}`))}
 <h2>Services</h2>${ul((services.services || []).map((s) => `<strong>${esc(s.title)}:</strong> ${esc(s.description || '')}`))}
