@@ -26,7 +26,7 @@
   <h1>Miniature Pipe Inspection Robot (35–95 mm)</h1>
   <p class="sub">Gear-based transformable miniature inspector — ATtiny85 control</p>
   <p class="impact">35–95 mm pipe diameter · ATtiny85-based feedback controller, PCB designed in EasyEDA</p>
-  <p class="meta">Research Intern  ·  research  ·  2024-05</p>
+  <p class="meta">Research Intern  ·  Research  ·  May 2024 – Jul 2024</p>
   <figure><img src="../Images/Pipe inspection robot 2.webp?v=69dbf6ae" alt="Miniature gear-based pipe inspection robot (35-95 mm)" loading="lazy"></figure>
   <h2>Overview</h2>
   <p>Pipes narrower than about 100 mm are effectively uninspectable: a person cannot enter them and a full-size inspection robot physically will not fit, so the 400–900 mm scissor-mechanism design developed alongside this one could not simply be scaled down. This miniature unit covers 35–95 mm lines using a gear-based transformation mechanism instead — the scissor geometry does not close inside that envelope, so the mechanism was selected against the size constraint rather than reused for convenience. The same constraint drove the electronics: with almost no room for a controller, the feedback controller was built around an ATtiny85 and laid out as a conceptual PCB schematic in EasyEDA, with several actuator-drive strategies — sign-magnitude PWM, locked anti-phase PWM, and direct MOSFET or relay switching — evaluated and matched to the actuator rather than defaulting to one driver. The design was validated through analysis and simulation before any build, and the controller and schematic were handed to the lab for validation and manufacture. Work carried out at the Robotics &amp; Controls Laboratory, IIT Roorkee, under Prof. Pushparaj Pathak.</p>
