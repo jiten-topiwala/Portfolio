@@ -571,18 +571,18 @@
         "multi-robot"
       ],
       "badge": null,
-      "impact": "95% positioning accuracy via ArUco · 30% faster sim-to-hardware transition",
+      "impact": "Overhead-camera-only localisation · 3-robot ROS 2 coordination",
       "dates": {
         "start": "2023-08",
         "end": "2024-03"
       },
       "description": "Designed and programmed three custom omni-wheel robots (continuous servo-driven, holonomic) tracked in real time by an overhead camera using ArUco markers. Used ROS2 + micro-ROS for multi-robot coordination and Gazebo 11 for simulation; visualised in RViz and Foxglove.",
-      "long_description": "Worked on the Hologlyph Bots theme of e-Yantra Robotics Competition (eYRC) 2023-24. Engineered and programmed a multi-robot system with omni-wheel robots for autonomous geoglyph creation, using continuous servo motors with overhead-camera feedback for precise control. Developed real-time localisation with ArUco marker detection and an overhead camera, achieving 95% accuracy in robot positioning and optimising task execution using ROS2 and micro-ROS. Designed and tested control algorithms in Gazebo, with system visualisation in RViz and Foxglove — reducing simulation-to-hardware transition time by 30% and ensuring faster, more reliable system performance. Significantly enhanced skills in real-time feedback systems, robot kinematics, control algorithms, and simulation-to-hardware integration. Successfully completed all online tasks, advancing just before the offline stage.",
+      "long_description": "Worked on the Hologlyph Bots theme of e-Yantra Robotics Competition (eYRC) 2023-24. Engineered and programmed a multi-robot system with omni-wheel robots for autonomous geoglyph creation, using continuous servo motors with overhead-camera feedback for precise control. Developed real-time localisation with ArUco marker detection and an overhead camera, and optimised task execution using ROS2 and micro-ROS. Designed and tested control algorithms in Gazebo, with system visualisation in RViz and Foxglove, which shortened the move from simulation to the physical robots. Completed every online stage, including the hardware build and runs; the team did not travel to the on-site finals.",
       "features": [
         "3 custom omni-wheel chassis with continuous servo holonomic drive",
-        "Overhead-camera-only localisation via ArUco markers (OpenCV) — 95% positioning accuracy",
+        "Overhead-camera-only localisation via ArUco markers (OpenCV)",
         "ROS2 multi-robot coordination + micro-ROS bridge to MCUs",
-        "Gazebo simulation with RViz + Foxglove visualisation — 30% faster sim-to-hardware transition",
+        "Gazebo simulation with RViz + Foxglove visualisation",
         "Custom kinematics for omni-directional motion"
       ],
       "tech": [

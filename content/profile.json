@@ -11,7 +11,7 @@
     "Entrepreneur"
   ],
   "tagline": "*Physical AI*, built to survive the real world.",
-  "short_bio": "Robotics engineer who takes systems from idea to deployed hardware — mechanical, embedded and software. Delivering for clients across the US and Europe.",
+  "short_bio": "Robotics engineer who takes systems from idea to deployed hardware — mechanical, embedded and software. Delivering for clients across the US, Europe and Asia.",
   "long_bio": "I'm a Robotics Engineer with a Mechanical Engineering degree, blending mechanical design, robotics software (ROS2, Nav2, perception), and embedded firmware. I've taken autonomous ground robots from concept to field deployment — including founding-engineer work in agricultural robotics — alongside award-winning competition robots, industrial inspection systems, and surveillance robots (patent pending), plus published research in IEEE and IJIRT. I enjoy turning research into real-world, deployable systems, and I'm available for freelance and consulting work.",
   "current_role": {
     "title": "Founder & Robotics Engineer",
@@ -64,22 +64,6 @@
       "rating": "5.0"
     }
   ],
-  "stats": [
-    {
-      "label": "Projects Built",
-      "value": 15,
-      "suffix": ""
-    },
-    {
-      "label": "Clients Served",
-      "value": "US · Europe · Asia",
-      "suffix": ""
-    },
-    {
-      "label": "Publications",
-      "value": 2,
-      "suffix": ""
-    }
-  ],
+  "stats": [],
   "seo_headline": "Robotics, Automation and AI Engineer (KENEVOR)"
 }
