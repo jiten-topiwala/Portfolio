@@ -485,6 +485,8 @@ const SOCIAL_SVG = {
   });
 
   // HERO stats (single-column, no portrait)
+  // an empty stats list must take its container with it, or the hero keeps the 36px gap
+  if(!(p.stats||[]).length){ $('#hero-stats').remove(); } else
   $('#hero-stats').innerHTML = (p.stats||[]).map(s=>{
     const num = /^\d+$/.test(String(s.value));
     const val = num ? `<span class="cnt" data-target="${esc(String(s.value))}">0</span><span class="s">${esc(s.suffix||'')}</span>`

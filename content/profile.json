@@ -64,22 +64,6 @@
       "rating": "5.0"
     }
   ],
-  "stats": [
-    {
-      "label": "Projects Built",
-      "value": 15,
-      "suffix": ""
-    },
-    {
-      "label": "Clients Served",
-      "value": "US · Europe · Asia",
-      "suffix": ""
-    },
-    {
-      "label": "Publications",
-      "value": 2,
-      "suffix": ""
-    }
-  ],
+  "stats": [],
   "seo_headline": "Robotics, Automation and AI Engineer (KENEVOR)"
 }
