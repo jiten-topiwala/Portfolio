@@ -73,7 +73,8 @@ export function renderAll(data, opts = {}) {
   const cats = byOrder(data.skills?.categories || []);
   out['xp-list'] = cats.map((c, i) =>
     `<button class="xp-cat${i === 0 ? ' active' : ''}" data-i="${i}"><span class="n">${pad2(i + 1)}</span><span class="lbl">${esc(c.label)}</span><span class="cnt">${(c.skills || []).length}</span></button>`).join('');
-  out['xp-panel'] = cats.length ? skillsPanel(cats[0], 0) : '';
+  // every panel is in the HTML so all skills stay indexable; tabbed UI, not hidden text
+  out['xp-panel'] = cats.map((c, i) => `<div class="xp-p${i === 0 ? ' on' : ''}" data-p="${i}">${skillsPanel(c, i)}</div>`).join('');
 
   // ---- services ----
   out['services-grid'] = byOrder(data.services?.services || []).map((s, i) =>
