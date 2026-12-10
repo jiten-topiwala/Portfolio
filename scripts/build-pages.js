@@ -113,7 +113,14 @@ const page = (pr) => {
   const tech = (pr.tech || []).map((x) => `<span>${esc(x)}</span>`).join('');
   const links = (pr.links || []).filter((l) => /^https?:/.test(l.url || ''))
     .map((l) => `<a class="btn ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || 'View')} ↗</a>`).join('');
-  const metaBits = [pr.role, pr.category, (pr.dates && pr.dates.start) ? pr.dates.start : null]
+  // a raw "2026-08" and a lowercase slug read as unfinished metadata, not as a project header
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const human = (iso) => { const m = /^(\d{4})-(\d{2})$/.exec(iso || ''); return m ? `${MON[+m[2] - 1]} ${m[1]}` : (iso || ''); };
+  const span = (dt) => { if (!dt || !dt.start) return null;
+    const a = human(dt.start), b = dt.end ? human(dt.end) : null;
+    return (!b || b === a) ? a : `${a} – ${b}`; };
+  const catLabel = ((projects.categories || []).find((c) => c.id === pr.category) || {}).label || pr.category;
+  const metaBits = [pr.role, catLabel, span(pr.dates)]
     .filter(Boolean).map(esc).join('  ·  ');
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -125,7 +132,7 @@ const page = (pr) => {
 ${img ? `<meta property="og:image" content="${abs(ver(img.src))}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="project.css">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head><body>
 <header><div class="wrap">
   <a href="../index.html" style="text-decoration:none"><div class="nm">${esc(profile.name)}</div><div class="mk">${esc(site.brand.descriptor).replace(/ · /g, ' <span class="d">·</span> ')}</div></a>

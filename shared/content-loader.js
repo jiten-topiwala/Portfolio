@@ -134,6 +134,7 @@ export function formatDateRange(start, end, current = false) {
  * Convenience: HTML-escape a string for safe innerHTML insertion.
  */
 export function escapeHTML(str = '') {
+  str = String(str ?? '');
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

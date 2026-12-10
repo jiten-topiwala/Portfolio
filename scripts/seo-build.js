@@ -6,7 +6,7 @@
  *
  * Generates, from the same JSON the live site renders:
  *   - <head>: description, keywords, canonical, Open Graph, Twitter card, JSON-LD (Person + projects + publications)
- *   - <body>: a crawler-only static content block (#seo-prerender) — read by AI bots that don't run JS,
+ *   - <body>: nothing — the page itself is baked by build-home.js, so there is no crawler-only copy,
  *             removed at runtime once JS loads (so humans never see it).
  *   - llms.txt        — plain-language summary for AI crawlers
  *   - robots.txt      — allows all crawlers, points at the sitemap
@@ -132,35 +132,23 @@ const head = [
   `<meta name="twitter:title" content="${esc(title)}">`,
   `<meta name="twitter:description" content="${esc(desc)}">`,
   `<meta name="twitter:image" content="${abs(ver(OG_IMAGE))}">`,
-  `<style>#seo-prerender{max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif;line-height:1.6}#seo-prerender h1{font-size:1.6rem;margin:0 0 14px}#seo-prerender h2{font-size:1.1rem;margin:30px 0 8px}#seo-prerender li{margin:0 0 8px}#seo-prerender a{color:#FF5A1F}</style>`,
   `<script>window.__av=${JSON.stringify(assetV)}</script>`,
-  `<script type="application/ld+json">${JSON.stringify(ld)}</script>`
+  `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`
 ].join('\n');
 
-// ---------- <body> crawler block ----------
-const ul = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
-const body = `<section id="seo-prerender">
-<h1>${esc(profile.name)} — ${esc(profile.seo_headline || profile.headline || role)}</h1>
-<p>${esc(profile.long_bio || desc)}</p>
-<h2>Skills</h2>${ul((skills.categories || []).map((c) => `<strong>${esc(c.label)}:</strong> ${esc((c.skills || []).join(', '))}`))}
-<h2>Featured Projects</h2>${ul(featured.map((p) => `<strong><a href="p/${esc(p.id)}.html">${esc(p.title)}</a></strong>${p.subtitle ? ` — ${esc(p.subtitle)}` : ''}: ${esc(p.description || '')}${(p.tech || []).length ? ` [${esc((p.tech || []).join(', '))}]` : ''}`))}
-<h2>Experience</h2>${ul(byOrder(exp.experience || []).map((x) => `<strong>${esc(x.role || '')}</strong> @ ${esc(x.company || '')}: ${esc(x.summary || '')}`))}
-<h2>Publications</h2>${ul((pubs.publications || []).map((pb) => `<strong>${esc(pb.title)}</strong> (${esc(pb.venue || '')}): ${esc(pb.abstract || '')}`))}
-<h2>Services</h2>${ul((services.services || []).map((s) => `<strong>${esc(s.title)}:</strong> ${esc(s.description || '')}`))}
-<h2>Contact</h2><p>Email: ${esc(profile.contact?.email || '')}. ${(profile.social || []).map((s) => `${esc(s.label)}: ${esc(s.url)}`).join(' · ')}</p>
-</section>`;
 
 // ---------- inject into index.html (idempotent, between markers) ----------
+// bake the page content first; everything below only adds <head> meta on top of it
+require('child_process').execSync('node ' + path.join(__dirname, 'build-home.js'), { stdio: 'inherit' });
 const indexPath = path.join(ROOT, 'index.html');
 let html = fs.readFileSync(indexPath, 'utf8');
-if (!html.includes('<!--SEO:HEAD:START-->') || !html.includes('<!--SEO:BODY:START-->')) {
-  console.error('ERROR: index.html is missing its SEO markers (<!--SEO:HEAD:START--> / <!--SEO:BODY:START-->). Restore them before building.');
+if (!html.includes('<!--SEO:HEAD:START-->')) {
+  console.error('ERROR: index.html is missing its <!--SEO:HEAD:START--> marker. Restore it before building.');
   process.exit(1);
 }
-html = html.replace(/<!--SEO:HEAD:START-->[\s\S]*?<!--SEO:HEAD:END-->/, `<!--SEO:HEAD:START-->\n${head}\n<!--SEO:HEAD:END-->`);
+html = html.replace(/<!--SEO:HEAD:START-->[\s\S]*?<!--SEO:HEAD:END-->/, () => `<!--SEO:HEAD:START-->\n${head}\n<!--SEO:HEAD:END-->`);
 // title is content, not markup — it comes from content/site.json
 html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(site.meta.title)}</title>`);
-html = html.replace(/<!--SEO:BODY:START-->[\s\S]*?<!--SEO:BODY:END-->/, `<!--SEO:BODY:START-->${body}<!--SEO:BODY:END-->`);
 fs.writeFileSync(indexPath, html);
 
 // ---------- llms.txt ----------
@@ -221,7 +209,7 @@ ${projectUrls}
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
 
 console.log(`SEO baked:
-  index.html   head meta + Open Graph + Twitter + JSON-LD (${graph.length} nodes), crawler block (${featured.length} projects)
+  index.html   head meta + Open Graph + Twitter + JSON-LD (${graph.length} nodes)
   llms.txt     ${llms.length} bytes
   robots.txt   all crawlers allowed
   sitemap.xml  lastmod ${today}`);
