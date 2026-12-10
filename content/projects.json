@@ -101,7 +101,7 @@
           "type": "image",
           "src": "Images/plc-hmi-simulator.webp",
           "thumb": "Images/plc-hmi-simulator.webp",
-          "alt": "Illustration: a training simulator driving an operator HMI panel on a plant test bench"
+          "alt": "Illustration: a training simulator driving an operator HMI panel on a test bench"
         }
       ],
       "award_ids": [],
@@ -116,7 +116,7 @@
       "id": "plc-hmi-simulator",
       "order": 1,
       "featured": true,
-      "title": "PLC Training Simulator — Industrial Water Treatment",
+      "title": "PLC Training Simulator — Industrial Automation",
       "subtitle": "Modbus TCP simulator behind a live operator HMI · US automation client",
       "tags": [
         "industrial",
@@ -126,11 +126,11 @@
       ],
       "impact": "Operators train startup, fault injection and recovery with no plant hardware",
       "description": "Windows simulator that acts as the PLC backend for an existing operator HMI, driving training scenarios — startup, fault injection and recovery — without requiring real plant equipment.",
-      "long_description": "Built a Windows-based Modbus TCP simulator that stands in for the PLC behind a water-treatment client's existing operator HMI, so staff can be trained without tying up real plant equipment. The simulator runs a sequence-of-operations state machine with a packed alarm catalogue, and serves all four Modbus register spaces from one shared cache. Every address the HMI binds is either published or has a recorded reason not to be, enforced by an automated coverage test against the client's own tag database. Instructor controls let any home-screen process value be held, and the held value is folded into ground truth before the physics reads it, so the simulated plant genuinely responds to it. A live parameter view exposes the controller's data table in the operators' own order, with the settable rows editable in place. The build runs an automated wire-level acceptance pass against the executable it just produced, so a broken build cannot ship.",
+      "long_description": "Operator training normally competes with production for the same equipment: you cannot practise a fault on a running plant, and you cannot practise recovery at all without first breaking something. This simulator removes that constraint by standing in for the PLC entirely, so an existing operator panel plugs into it unchanged and trainees work the real screens they will use on shift.\n\nIt is a Windows application serving Modbus TCP across all four register spaces from a single shared cache, so the wire path and the instructor's controls read and write the same state and can never disagree. A process state machine with an alarm catalogue drives the simulated plant, and an instructor workstation injects faults and holds process values live — each hold folded into ground truth before the physics reads it, so the plant genuinely responds rather than just displaying a changed number.\n\nRegister coverage is enforced by automated tests rather than checked by hand: every address the panel binds is either published or carries a recorded reason it is not. The build then runs a wire-level acceptance pass against the executable it has just produced, connecting to it as a real client would, so a build that cannot serve its own registers never ships.",
       "features": [
-        "Sequence-of-operations state machine with a packed alarm catalogue",
+        "Process state machine with a packed alarm catalogue",
         "Modbus TCP server across all four register spaces from one shared cache",
-        "HMI tag-binding coverage enforced by automated tests against the client tag database",
+        "Register coverage enforced by automated tests, not checked by hand",
         "Instructor hold controls folded into ground truth so the plant responds to them",
         "Automated wire-level acceptance run by the build against the produced executable"
       ],
